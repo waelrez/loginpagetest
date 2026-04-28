@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Login Page</title>
+</head>
+<body>
+  <h1>Login System (Demo)</h1>
+
+  <form onsubmit="login(event)">
+    <input type="text" id="user" placeholder="username">
+    <input type="password" id="pass" placeholder="password">
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function login(e) {
+      e.preventDefault();
+
+      let user = document.getElementById("user").value;
+      let pass = document.getElementById("pass").value;
+
+      // ❌ insecure simulation (for learning only)
+      if (user.includes("'") || user.includes("--")) {
+        document.getElementById("result").innerText =
+        "⚠️ Possible SQL Injection pattern detected!";
+      } else if (user === "admin" && pass === "1234") {
+        document.getElementById("result").innerText = "Login success!";
+      } else {
+        document.getElementById("result").innerText = "Login failed!";
+      }
+    }
+  </script>
+</body>
+</html>
